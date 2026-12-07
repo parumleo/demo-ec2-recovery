@@ -55,7 +55,7 @@ resource "aws_iam_instance_profile" "ssm" {
   role        = aws_iam_role.ssm.name
 }
 
-resource "aws_instance" "app" {
+resource "aws_instance" "recovered" {
   ami                         = data.aws_ssm_parameter.ami.value
   instance_type               = var.instance_type
   subnet_id                   = sort(data.aws_subnets.default.ids)[0]
@@ -70,7 +70,7 @@ resource "aws_instance" "app" {
   }
 
   lifecycle { prevent_destroy = true }
-  tags = { Name = "recovery-app-original" }
+  tags = { Name = "recovery-app-restored" }
 }
 
 resource "aws_ebs_volume" "data" {
@@ -83,8 +83,8 @@ resource "aws_ebs_volume" "data" {
   tags = { Name = "recovery-business-data" }
 }
 
-resource "aws_volume_attachment" "data" {
+resource "aws_volume_attachment" "recovered" {
   device_name = "/dev/sdf"
   volume_id   = aws_ebs_volume.data.id
-  instance_id = aws_instance.app.id
+  instance_id = aws_instance.recovered.id
 }
