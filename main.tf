@@ -69,7 +69,7 @@ resource "aws_instance" "recovered" {
     encrypted   = true
   }
 
-  lifecycle { prevent_destroy = true }
+  lifecycle { prevent_destroy = false }
   tags = { Name = "recovery-app-restored" }
 }
 
@@ -79,7 +79,7 @@ resource "aws_ebs_volume" "data" {
   type              = "gp3"
   encrypted         = true
 
-  lifecycle { prevent_destroy = true }
+  lifecycle { prevent_destroy = false }
   tags = { Name = "recovery-business-data" }
 }
 
